@@ -1,3 +1,21 @@
+package com.gate.api_portal_nova_sat_trainning.Usuario;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.when;
+
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+
+import com.gate.api_portal_nova_sat_trainning.repository.UsuarioRepository;
+import com.gate.api_portal_nova_sat_trainning.service.UsuarioService;
+import com.gate.api_portal_nova_sat_trainning.entity.Usuario;
+import com.gate.api_portal_nova_sat_trainning.dto.request.UsuarioDtoRequest;
+import com.gate.api_portal_nova_sat_trainning.dto.response.UsuarioDtoResponse;
+
 @ExtendWith(MockitoExtension.class)
 class UsuarioServiceTest {
 
@@ -16,10 +34,9 @@ class UsuarioServiceTest {
 
         when(repository.save(any())).thenReturn(usuario);
 
-        UsuarioResponseDTO response = service.criar(
-            new UsuarioRequestDTO("Lucas", "lucas@email.com")
-        );
+        UsuarioDtoResponse response = service.criar(
+                new UsuarioDtoRequest());
 
-        assertEquals("Lucas", response.nome());
+        assertEquals("Lucas", response.getNome());
     }
 }

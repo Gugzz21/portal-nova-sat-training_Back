@@ -6,6 +6,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.Enumerated;
 
 @Table(name = "card")
 @Entity
@@ -25,36 +26,32 @@ public class Card {
     @Column(name = "card_imagem", nullable = false)
     private String imagem;
 
-    public Long getId() {
-        return id;
-    }
+    @Enumerated(jakarta.persistence.EnumType.STRING)
+    @Column(name = "card_role", nullable = false)
+    private RoleName role;
 
-    public void setId(Long id) {
+    public Card() {}
+
+    public Card(Long id, String titulo, String descricao, String imagem, RoleName role) {
         this.id = id;
-    }
-
-    public String getTitulo() {
-        return titulo;
-    }
-
-    public void setTitulo(String titulo) {
         this.titulo = titulo;
-    }
-
-    public String getDescricao() {
-        return descricao;
-    }
-
-    public void setDescricao(String descricao) {
         this.descricao = descricao;
-    }
-
-    public String getImagem() {
-        return imagem;
-    }
-
-    public void setImagem(String imagem) {
         this.imagem = imagem;
+        this.role = role;
     }
 
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public String getTitulo() { return titulo; }
+    public void setTitulo(String titulo) { this.titulo = titulo; }
+
+    public String getDescricao() { return descricao; }
+    public void setDescricao(String descricao) { this.descricao = descricao; }
+
+    public String getImagem() { return imagem; }
+    public void setImagem(String imagem) { this.imagem = imagem; }
+
+    public RoleName getRole() { return role; }
+    public void setRole(RoleName role) { this.role = role; }
 }

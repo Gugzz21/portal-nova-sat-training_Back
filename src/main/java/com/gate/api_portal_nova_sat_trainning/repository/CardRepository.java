@@ -9,6 +9,6 @@ import com.gate.api_portal_nova_sat_trainning.entity.Card;
 @Repository
 public interface CardRepository extends JpaRepository<Card, Long> {
 
-    Optional<Card> findByUsuarioId(Long usuarioId);
+
 
 }

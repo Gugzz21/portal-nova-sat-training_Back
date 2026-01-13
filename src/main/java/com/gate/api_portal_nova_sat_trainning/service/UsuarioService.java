@@ -38,9 +38,6 @@ public class UsuarioService {
         response.setId(usuario.getId());
         response.setNome(usuario.getNome());
         response.setEmail(usuario.getEmail());
-        response.setTelefone(usuario.getTelefone());
-        response.setDataNascimento(usuario.getDataNascimento());
-        response.setStatus(usuario.getStatus());
         return response;
     }
 
@@ -48,15 +45,11 @@ public class UsuarioService {
         Usuario usuario = new Usuario();
         usuario.setNome(request.getNome());
         usuario.setEmail(request.getEmail());
-        usuario.setTelefone(request.getTelefone());
-        usuario.setDataNascimento(request.getDataNascimento());
 
         if (request.getSenha() != null) {
             String senhaHash = securityConfiguration.passwordEncoder().encode(request.getSenha());
             usuario.setSenha(senhaHash);
         }
-
-        usuario.setStatus(request.getStatus() != null ? request.getStatus() : 1); // Default active
         return usuario;
     }
 
@@ -73,35 +66,32 @@ public class UsuarioService {
 
     @Transactional(readOnly = true)
     public List<UsuarioDtoResponse> listarAtivos() {
-        return usuarioRepository.listarAtivos().stream()
+        return usuarioRepository.findAll().stream()
                 .map(this::convertToDto)
                 .collect(Collectors.toList());
     }
 
     @Transactional(readOnly = true)
     public UsuarioDtoResponse listarPorId(Long id) {
-        Usuario usuario = usuarioRepository.findByIdAtivo(id)
-                .orElseThrow(() -> new EntityNotFoundException("Usuário ativo com ID " + id + " não encontrado."));
+        Usuario usuario = usuarioRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Usuário com ID " + id + " não encontrado."));
         return convertToDto(usuario);
     }
 
     @Transactional
     public UsuarioDtoResponse atualizarUsuario(Long id, UsuarioDtoRequest request) {
-        Usuario usuario = usuarioRepository.findByIdAtivo(id)
-                .orElseThrow(() -> new EntityNotFoundException("Usuário ativo com ID " + id + " não encontrado para atualização."));
-        
-        if(request.getNome() != null) usuario.setNome(request.getNome());
-        if(request.getEmail() != null) usuario.setEmail(request.getEmail());
-        if(request.getTelefone() != null) usuario.setTelefone(request.getTelefone());
-        if(request.getDataNascimento() != null) usuario.setDataNascimento(request.getDataNascimento());
-        
+        Usuario usuario = usuarioRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "Usuário com ID " + id + " não encontrado para atualização."));
+
+        if (request.getNome() != null)
+            usuario.setNome(request.getNome());
+        if (request.getEmail() != null)
+            usuario.setEmail(request.getEmail());
+
         if (request.getSenha() != null && !request.getSenha().isEmpty()) {
             String senhaHash = securityConfiguration.passwordEncoder().encode(request.getSenha());
             usuario.setSenha(senhaHash);
-        }
-
-        if (request.getStatus() != null) {
-            usuario.setStatus(request.getStatus());
         }
 
         Usuario updatedUsuario = usuarioRepository.save(usuario);
@@ -110,15 +100,15 @@ public class UsuarioService {
 
     @Transactional
     public void deletarUsuario(Long id) {
-        if (usuarioRepository.findByIdAtivo(id).isEmpty()) {
-            throw new EntityNotFoundException("Usuário ativo com ID " + id + " não encontrado para deleção lógica.");
+        if (!usuarioRepository.existsById(id)) {
+            throw new EntityNotFoundException("Usuário com ID " + id + " não encontrado para deleção.");
         }
-        usuarioRepository.apagarLogico(id);
+        usuarioRepository.deleteById(id);
     }
 
     public RecoveryJwtTokenDto authenticateUser(LoginUserDto loginUserDto) {
-        UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken =
-                new UsernamePasswordAuthenticationToken(loginUserDto.email(), loginUserDto.password());
+        UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = new UsernamePasswordAuthenticationToken(
+                loginUserDto.email(), loginUserDto.password());
 
         Authentication authentication = authenticationManager.authenticate(usernamePasswordAuthenticationToken);
 

@@ -24,46 +24,46 @@ public class Usuario {
 
     @Column(name = "usuario_senha", nullable = false)
     private String senha;
-    
-    @Column(name = "usuario_telefone")
-    private String telefone;
 
-    @Column(name = "usuario_datanascimento")
-    private java.time.LocalDate dataNascimento;
+    public Usuario() {
+    }
 
-    @Column(name = "usuario_status")
-    private Integer status;
-
-    public Usuario() {}
-
-    public Usuario(Long id, String nome, String email, String senha, String telefone, java.time.LocalDate dataNascimento, Integer status) {
+    public Usuario(Long id, String nome, String email, String senha) {
         this.id = id;
         this.nome = nome;
         this.email = email;
         this.senha = senha;
-        this.telefone = telefone;
-        this.dataNascimento = dataNascimento;
-        this.status = status;
     }
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    public Long getId() {
+        return id;
+    }
 
-    public String getNome() { return nome; }
-    public void setNome(String nome) { this.nome = nome; }
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
+    public String getNome() {
+        return nome;
+    }
 
-    public String getSenha() { return senha; }
-    public void setSenha(String senha) { this.senha = senha; }
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
 
-    public String getTelefone() { return telefone; }
-    public void setTelefone(String telefone) { this.telefone = telefone; }
+    public String getEmail() {
+        return email;
+    }
 
-    public java.time.LocalDate getDataNascimento() { return dataNascimento; }
-    public void setDataNascimento(java.time.LocalDate dataNascimento) { this.dataNascimento = dataNascimento; }
+    public void setEmail(String email) {
+        this.email = email;
+    }
 
-    public Integer getStatus() { return status; }
-    public void setStatus(Integer status) { this.status = status; }
+    public String getSenha() {
+        return senha;
+    }
+
+    public void setSenha(String senha) {
+        this.senha = senha;
+    }
 }

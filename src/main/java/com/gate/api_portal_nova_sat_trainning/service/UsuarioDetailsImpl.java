@@ -48,6 +48,6 @@ public class UsuarioDetailsImpl implements UserDetails {
 
     @Override
     public boolean isEnabled() {
-        return user.getStatus() == null || user.getStatus() != -1;
+        return true;
     }
 }

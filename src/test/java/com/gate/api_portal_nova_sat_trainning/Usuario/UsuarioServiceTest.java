@@ -34,7 +34,7 @@ class UsuarioServiceTest {
 
         when(repository.save(any())).thenReturn(usuario);
 
-        UsuarioDtoResponse response = service.criar(
+        UsuarioDtoResponse response = service.criarUsuario(
                 new UsuarioDtoRequest());
 
         assertEquals("Lucas", response.getNome());

@@ -5,6 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
 import jakarta.persistence.Enumerated;
 
@@ -23,14 +24,15 @@ public class Card {
     @Column(name = "card_descricao", nullable = false)
     private String descricao;
 
-    @Column(name = "card_imagem", nullable = false)
+    @Column(name = "card_imagem", columnDefinition = "TEXT")
     private String imagem;
 
     @Enumerated(jakarta.persistence.EnumType.STRING)
     @Column(name = "card_role", nullable = false)
     private RoleName role;
 
-    public Card() {}
+    public Card() {
+    }
 
     public Card(Long id, String titulo, String descricao, String imagem, RoleName role) {
         this.id = id;
@@ -40,18 +42,43 @@ public class Card {
         this.role = role;
     }
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    public Long getId() {
+        return id;
+    }
 
-    public String getTitulo() { return titulo; }
-    public void setTitulo(String titulo) { this.titulo = titulo; }
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-    public String getDescricao() { return descricao; }
-    public void setDescricao(String descricao) { this.descricao = descricao; }
+    public String getTitulo() {
+        return titulo;
+    }
 
-    public String getImagem() { return imagem; }
-    public void setImagem(String imagem) { this.imagem = imagem; }
+    public void setTitulo(String titulo) {
+        this.titulo = titulo;
+    }
 
-    public RoleName getRole() { return role; }
-    public void setRole(RoleName role) { this.role = role; }
+    public String getDescricao() {
+        return descricao;
+    }
+
+    public void setDescricao(String descricao) {
+        this.descricao = descricao;
+    }
+
+    public String getImagem() {
+        return imagem;
+    }
+
+    public void setImagem(String imagem) {
+        this.imagem = imagem;
+    }
+
+    public RoleName getRole() {
+        return role;
+    }
+
+    public void setRole(RoleName role) {
+        this.role = role;
+    }
 }

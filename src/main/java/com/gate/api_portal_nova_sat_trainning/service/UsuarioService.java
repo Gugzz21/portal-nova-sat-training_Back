@@ -6,6 +6,7 @@ import com.gate.api_portal_nova_sat_trainning.dto.RecoveryJwtTokenDto;
 import com.gate.api_portal_nova_sat_trainning.dto.request.UsuarioDtoRequest;
 import com.gate.api_portal_nova_sat_trainning.dto.response.UsuarioDtoResponse;
 import com.gate.api_portal_nova_sat_trainning.entity.Usuario;
+import com.gate.api_portal_nova_sat_trainning.entity.UsuarioRole;
 import com.gate.api_portal_nova_sat_trainning.repository.UsuarioRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -50,6 +51,8 @@ public class UsuarioService {
             String senhaHash = securityConfiguration.passwordEncoder().encode(request.getSenha());
             usuario.setSenha(senhaHash);
         }
+        // Definir role padrão como USER para todos os usuários criados normalmente
+        usuario.setRole(UsuarioRole.USER);
         return usuario;
     }
 
@@ -57,6 +60,9 @@ public class UsuarioService {
     public UsuarioDtoResponse criarUsuario(UsuarioDtoRequest request) {
         if (usuarioRepository.findByEmail(request.getEmail()).isPresent()) {
             throw new RuntimeException("E-mail já cadastrado.");
+        }
+        if (request.getSenha() == null || request.getSenha().length() < 6) {
+            throw new RuntimeException("Senha deve ter pelo menos 6 caracteres.");
         }
 
         Usuario usuario = convertToEntity(request);
@@ -90,6 +96,9 @@ public class UsuarioService {
             usuario.setEmail(request.getEmail());
 
         if (request.getSenha() != null && !request.getSenha().isEmpty()) {
+            if (request.getSenha().length() < 6) {
+                throw new RuntimeException("Senha deve ter pelo menos 6 caracteres.");
+            }
             String senhaHash = securityConfiguration.passwordEncoder().encode(request.getSenha());
             usuario.setSenha(senhaHash);
         }

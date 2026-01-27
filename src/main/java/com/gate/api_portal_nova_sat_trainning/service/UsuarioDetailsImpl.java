@@ -15,6 +15,10 @@ public class UsuarioDetailsImpl implements UserDetails {
         this.user = user;
     }
 
+    public Usuario getUser() {
+        return user;
+    }
+
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         // User has no roles as per requirements

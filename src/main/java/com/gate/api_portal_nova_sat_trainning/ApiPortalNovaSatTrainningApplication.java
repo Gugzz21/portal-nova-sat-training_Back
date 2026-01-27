@@ -37,10 +37,10 @@ public class ApiPortalNovaSatTrainningApplication {
 	@Bean
 	public CommandLineRunner createDefaultAdmin(UsuarioRepository usuarioRepository, SecurityConfiguration securityConfiguration) {
 		return args -> {
-			String adminEmail = "admin@admin.com";
+			String adminEmail = "admin@a.com";
 			if (usuarioRepository.findByEmail(adminEmail).isEmpty()) {
 				Usuario admin = new Usuario();
-				admin.setNome("admin");
+				admin.setNome("ADMIN");
 				admin.setEmail(adminEmail);
 				admin.setSenha(securityConfiguration.passwordEncoder().encode("admin123"));
 				admin.setRole(UsuarioRole.ADMIN);
